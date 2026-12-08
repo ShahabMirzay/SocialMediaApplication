@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <link rel="stylesheet" href="{% static 'accounts/styles.css' %}">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Profile | Social Media App</title>
+    </head>
+<body class="profile-page">
+
+    <h1>Social Media App</h1>
+
+    <div class="LoginContainer">
+        <h1>Welcome, {{ user.username }}!</h1>
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+        <p><a href="{% url 'phone_verification' %}">Verify your phone number</a></p>
+    </div>
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+    
+
+
+</html>

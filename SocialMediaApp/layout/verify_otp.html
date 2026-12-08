@@ -1,0 +1,22 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Verify phone number</title>
+    </head>
+    <body>
+        <div class="VarContainer">
+        <link rel="stylesheet" href="{% static 'accounts/styles.css' %}">
+
+        <h1>Enter your verification code</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="Verification">Verify-code</button>
+        </form>
+        <p><a href="{% url 'phone_verification' %}">Request a new code</a></p>
+    </div>
+    </body>
+</html>

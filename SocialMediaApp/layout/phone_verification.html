@@ -1,0 +1,24 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+    
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="{% static 'accounts/styles.css' %}">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Phone Verification</title>
+    </head>
+
+    <body>
+    <div class = "VerifyContainer">
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="Send-Verification-Code">Verification-Code</button>
+        </form>
+
+    </div>
+    </body>
+</html>
