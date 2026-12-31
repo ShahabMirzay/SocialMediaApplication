@@ -1,0 +1,6 @@
+Django==6.1.4
+django-allauth==65.23.1
+requests==2.34.2
+twilio==9.14.0
+waitress>=3.0,<4
+whitenoise>=6.9,<7

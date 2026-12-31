@@ -7,7 +7,22 @@ from django.urls import reverse
 from django.utils import timezone
 from twilio.base.exceptions import TwilioRestException
 
+from SocialMediaApp.request_logging import AccessLogMiddleware
+
 from .models import PhoneVerificationForm
+
+
+class AccessLogTests(TestCase):
+    def test_log_omits_query_string(self):
+        from django.http import HttpResponse
+        from django.test import RequestFactory
+
+        request = RequestFactory().get('/login/?token=do-not-log')
+        middleware = AccessLogMiddleware(lambda request: HttpResponse(status=200))
+        with self.assertLogs('socialmedia.access', level='INFO') as logs:
+            middleware(request)
+        self.assertIn("GET '/login/' 200", logs.output[0])
+        self.assertNotIn('do-not-log', logs.output[0])
 
 
 class LoginViewTests(TestCase):

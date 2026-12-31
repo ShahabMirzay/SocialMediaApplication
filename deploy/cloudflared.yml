@@ -1,0 +1,5 @@
+tunnel: 73017270-0304-48fc-bda7-852ff4b32642
+ingress:
+  - hostname: socialmediaapp.shahabmirzay.com
+    service: http://127.0.0.1:8000
+  - service: http_status:404
